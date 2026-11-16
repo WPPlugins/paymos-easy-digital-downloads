@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "package": "paymos/php-sdk",
-  "version": "1.9.1",
-  "tag": "v1.9.1",
-  "source_commit": "6149157ab3059793314346b4655f546dcd2e2794",
-  "sha256": "e5d187daf306e288b24ecce47ad9cf8a984be1bda720028eba6a19d9115f98b4",
+  "version": "1.10.2",
+  "tag": "v1.10.2",
+  "source_commit": "6729b2fe8d3bdb9b284e04f6be100f737949f575",
+  "sha256": "587c9cfecb6c369fd121f1b82bf365c123984bce7beba4e4be81a06fcd9067a3",
   "files": [
     {
       "path": "LICENSE",
@@ -118,8 +118,8 @@
     },
     {
       "path": "src/Http/RetryingTransport.php",
-      "sha256": "0fbbb4d38539c0e24334c28a6f8e071d350d70d6cbaadb03d6b559715ce507dc",
-      "size": 2549
+      "sha256": "be993bb9f8a8e67d503b9c13323f053e9222f7581de53a10c070958a6237ba32",
+      "size": 3176
     },
     {
       "path": "src/Http/RetryPolicy.php",
@@ -213,13 +213,13 @@
     },
     {
       "path": "src/Plugin/NativeRefundProjectorInterface.php",
-      "sha256": "395fffe53791853206bf57499bd98d7af331c9141779f7bc37bbd838cacabe3e",
-      "size": 1418
+      "sha256": "ab10b3c942089870f349f5d455d29426cc0321c3310ed1f00cd1e5445c0d7b4d",
+      "size": 1672
     },
     {
       "path": "src/Plugin/RefundCoordinator.php",
-      "sha256": "44f00de23d044e6ad4cccd62896c2c9302b37d43bb956cf1302e77584a224475",
-      "size": 11079
+      "sha256": "4c1e60bdfd6132b7eb5e266ddc5325b2ae30a113159618ad5b5f4dc7aace27b1",
+      "size": 11380
     },
     {
       "path": "src/Plugin/RefundCopy.php",
@@ -283,8 +283,8 @@
     },
     {
       "path": "src/Resources/BaseResource.php",
-      "sha256": "2071a0c53d4696cc092197b1a2916c488f6ac6c2b1f1def1911d7abb82dc7ac1",
-      "size": 5039
+      "sha256": "1539cfad31fe7e91f11de32b9c637a4cb143d8224c8eb350511ad3e81ee283b4",
+      "size": 5422
     },
     {
       "path": "src/Resources/Invoices.php",
@@ -303,8 +303,8 @@
     },
     {
       "path": "src/Resources/Refunds.php",
-      "sha256": "28aadaaef2aca45bd3f09d3e8cb3500e4ee3a5a1a9470f2f0fe5192d5f91a002",
-      "size": 3634
+      "sha256": "5e8e7c4f74b504ba9324c96909b588a431f9207ec6b727250236f9396fd11381",
+      "size": 3963
     },
     {
       "path": "src/Resources/System.php",
@@ -318,8 +318,8 @@
     },
     {
       "path": "src/Version.php",
-      "sha256": "3b07dc520c5d740286fcda161a6a78b13e1c9f13e96052cbf38e85870524c2f3",
-      "size": 112
+      "sha256": "576b8df424acfcef573705613b348ddda0c08b363e529979e9ea65eec372b6d5",
+      "size": 113
     },
     {
       "path": "src/Webhook/CommitAwareEventStoreInterface.php",
@@ -358,8 +358,8 @@
     },
     {
       "path": "src/Webhook/WebhookVerifier.php",
-      "sha256": "d688f4e94fcc0cdf6574bc64fd07e0cc438a0f54ea9c7c2e7eff94fa93752ea2",
-      "size": 5424
+      "sha256": "89cce396de58d28a16bc8e161f0ada4b0db37903c06d1a833f480f147b60a199",
+      "size": 5509
     }
   ]
 }

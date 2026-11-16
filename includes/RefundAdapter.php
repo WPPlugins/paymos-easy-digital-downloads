@@ -126,11 +126,30 @@ final class RefundAdapter implements NativeRefundProjectorInterface
                 'project_id' => $this->meta($order, '_paymos_project_id'), 'environment' => $this->environment($order),
                 'mode' => $mode, 'full_draft' => $draft,
             ));
-            if (($reason = $this->preflight($intent)) !== null) { throw new \RuntimeException(esc_html($reason)); }
+            if (($reason = $this->preflight($intent)) !== null) {
+                $message = $reason === \Paymos\Plugin\NativeRefundProjectorInterface::PREFLIGHT_RETRY
+                    ? 'refund_preflight_unavailable'
+                    : $reason;
+                throw new \RuntimeException(esc_html($message));
+            }
             $intent = $this->store->createIntent($intent); // Commits before coordinator HTTP.
             $this->coordinator($intent)->submit($intent->operationId());
             $this->reconcile($intent->operationId());
             return $this->store->getIntent($intent->operationId());
+        });
+    }
+
+    /** Recover a saved AJAX request without creating another intent. */
+    public function recover(string $paymentKey, string $token): ?array
+    {
+        if (!preg_match('/^[a-zA-Z0-9_-]{16,64}$/D', $token)) { throw new \RuntimeException('refund_request_invalid'); }
+        return $this->store->withPaymentLock($paymentKey, function () use ($paymentKey, $token) {
+            $intent = $this->store->findByRequestToken($this->installationId(), $token);
+            if ($intent === null) { return null; }
+            if ($intent->paymentKey() !== $paymentKey) { throw new \RuntimeException('refund_request_conflict'); }
+            $this->assertMapping($this->store->loadOrder(), $intent);
+            $this->reconcile($intent->operationId());
+            return $this->view($this->store->getIntent($intent->operationId()));
         });
     }
 
@@ -144,7 +163,16 @@ final class RefundAdapter implements NativeRefundProjectorInterface
             $this->assertMapping($order, $intent);
             $this->assertOriginalPaid($order);
             if ($intent->fullDraft() !== null) { $this->assertDraft($order, $intent->fullDraft()); }
-            $invoice = $this->client($intent->environment())->invoices()->get($intent->invoiceId());
+            try {
+                $invoice = $this->client($intent->environment())->invoices()->get($intent->invoiceId());
+            } catch (\Paymos\Exception\ApiException $error) {
+                if ($error->statusCode() === 429 || $error->statusCode() >= 500) {
+                    return \Paymos\Plugin\NativeRefundProjectorInterface::PREFLIGHT_RETRY;
+                }
+                return $error->errorCode() !== '' ? $error->errorCode() : $error->getMessage();
+            } catch (\RuntimeException $error) {
+                return \Paymos\Plugin\NativeRefundProjectorInterface::PREFLIGHT_RETRY;
+            }
             $this->store->assertOwned();
             $this->assertInvoice($invoice, $order);
             $fresh = $this->store->loadOrder();
@@ -152,6 +180,9 @@ final class RefundAdapter implements NativeRefundProjectorInterface
             $this->assertOriginalPaid($fresh);
             if ($intent->fullDraft() !== null) { $this->assertDraft($fresh, $intent->fullDraft()); }
             $summary = $this->invoiceSummary($invoice);
+            if (!array_key_exists('refund_summary', $invoice)) {
+                $summary = $this->suppressCompletedOverpayment($summary, $intent->paymentKey());
+            }
             $flag = $intent->mode() === RefundStates::FULL ? 'can_refund_full' : 'can_refund_overpayment';
             if (!isset($summary[$flag]) || $summary[$flag] !== true) {
                 return 'refund_server_not_eligible';
@@ -406,9 +437,28 @@ final class RefundAdapter implements NativeRefundProjectorInterface
                 foreach ($this->store->externalForPayment($this->store->paymentKey()) as $external) {
                     if ($external['review_reason'] !== null || $external['observation']['mode'] === RefundStates::FULL) { throw new \RuntimeException('refund_external_requires_review'); }
                 }
+                if (!array_key_exists('refund_summary', $invoice)) {
+                    $summary = $this->suppressCompletedOverpayment($summary, $this->store->paymentKey());
+                }
             } catch (\Throwable $error) { $summary['can_refund_full'] = false; $summary['can_refund_overpayment'] = false; $summary['local_unavailable_reason'] = $error->getMessage(); }
             return $summary;
         });
+    }
+
+    private function suppressCompletedOverpayment(array $summary, string $paymentKey): array
+    {
+        foreach ($this->store->forPayment($paymentKey) as $intent) {
+            if ($intent->mode() === RefundStates::OVERPAYMENT && $intent->cashState() === RefundStates::COMPLETED) {
+                $summary['can_refund_overpayment'] = false;
+            }
+        }
+        foreach ($this->store->externalForPayment($paymentKey) as $external) {
+            if ($external['observation']['mode'] === RefundStates::OVERPAYMENT
+                && $external['observation']['status'] === RefundStates::COMPLETED) {
+                $summary['can_refund_overpayment'] = false;
+            }
+        }
+        return $summary;
     }
 
     private function invoiceSummary(array $invoice): array
@@ -423,8 +473,9 @@ final class RefundAdapter implements NativeRefundProjectorInterface
         return array(
             'can_refund_full' => $paid,
             'can_refund_overpayment' => $overpaid,
-            'full_refund_amount' => isset($payment['paid']) && is_string($payment['paid']) ? $payment['paid'] : ($paid ? (string) ($invoice['order']['amount'] ?? '0') : '0'),
-            'overpayment_refund_amount' => $overpaid && isset($payment['paid']) && is_string($payment['paid']) ? $payment['paid'] : '0',
+            // Gross does not establish the remaining cash after earlier refunds.
+            'full_refund_amount' => null,
+            'overpayment_refund_amount' => null,
             'refund_asset' => isset($payment['currency'], $payment['network'])
                 ? array('currency' => $payment['currency'], 'network' => $payment['network']) : null,
         );
@@ -736,6 +787,9 @@ final class RefundAdapter implements NativeRefundProjectorInterface
             if ($native) { $input = Gateway::refund_input($id, $input); }
             $adapter = $adapter ?: new self();
             if ($mode === 'summary') { wp_send_json_success($adapter->summary((string) $id)); return; }
+            if ($mode === 'recover' && !$native) {
+                wp_send_json_success(array('paymos_refund' => $adapter->recover((string) $id, $token))); return;
+            }
             $intent = $adapter->request((string) $id, $mode, $token, $input);
             if ($native) { wp_send_json_error(array('message' => RefundCopy::message($adapter->view($intent)), 'paymos_refund' => $adapter->view($intent))); return; }
             wp_send_json_success(array('paymos_refund' => $adapter->view($intent)));
@@ -753,7 +807,8 @@ final class RefundAdapter implements NativeRefundProjectorInterface
         // Administrative JavaScript fetches only this protected payment's summary/history.
         $settings = array('order_id' => $id, 'security' => wp_create_nonce('paymos_edd_refund_' . $id),
             'labels' => array_merge(RefundCopy::labels(), array('full' => RefundCopy::text('full_action'),
-                'overpayment' => RefundCopy::text('overpayment_action'))),
+                'overpayment' => RefundCopy::text('overpayment_action'),
+                'server_calculates' => __('Paymos calculates the available refund amount when you submit the request.', 'paymos-easy-digital-downloads'))),
             'tokens' => array('full' => wp_generate_uuid4(), 'overpayment' => wp_generate_uuid4()));
         try {
             RefundIntentStore::install(); $adapter = new self();

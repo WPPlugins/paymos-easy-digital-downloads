@@ -8,6 +8,61 @@ The public release history also lives at [paymos.io/changelog](https://paymos.io
 
 ## [Unreleased]
 
+## [1.7.8] - 2026-11-15
+
+- chore: rebuild canonical CMS package
+
+## [1.7.7] - 2026-11-15
+
+- fix(plugins): guard PHP 8.5 setAccessible deprecations and Drupal SDK path in tests
+- fix(refunds): decouple refund RBAC from Withdraw and unify 12 CMS refund adapters
+- chore: rebuild canonical CMS package
+
+## [1.7.6] - 2026-11-14
+
+- fix(woocommerce,edd): a network error during Connect keeps the flow alive
+
+## [1.7.5] - 2026-11-14
+
+- chore: rebuild canonical CMS package
+
+## [1.7.4] - 2026-11-14
+
+- chore: rebuild canonical CMS package
+
+## [1.7.3] - 2026-11-13
+
+- merge: integrate Windows WIP onto origin/main (CMS binding, SDK preview, dashboard, plugins, specs)
+- chore: bundle Paymos PHP SDK v1.10.2
+
+## [1.7.2] - 2026-11-13
+
+- chore: rebuild canonical CMS package
+
+## [1.7.1] - 2026-11-13
+
+- chore: bundle Paymos PHP SDK v1.10.1
+- chore: rebuild canonical CMS package
+
+## [1.7.0] - 2026-11-13
+
+- fix(plugins): unblock WordPress checks and align native recovery tests
+- feat(notifications): rewrite all 71 email and 52 Telegram RU templates, lifecycle series, and R01-R34 audit fixes
+- chore: bundle Paymos PHP SDK v1.10.0
+- chore: rebuild canonical CMS package
+
+## [1.6.5] - 2026-11-08
+
+- chore: rebuild canonical CMS package
+
+## [1.6.4] - 2026-11-08
+
+- chore: rebuild canonical CMS package
+
+## [1.6.3] - 2026-11-07
+
+- chore: rebuild canonical CMS package
+
 ## [1.6.2] - 2026-11-06
 
 - fix(cms): align marketplace manifests, refund copy, store links, and release guards
