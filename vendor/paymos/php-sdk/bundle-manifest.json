@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "package": "paymos/php-sdk",
-  "version": "1.10.2",
-  "tag": "v1.10.2",
-  "source_commit": "6729b2fe8d3bdb9b284e04f6be100f737949f575",
-  "sha256": "587c9cfecb6c369fd121f1b82bf365c123984bce7beba4e4be81a06fcd9067a3",
+  "version": "1.11.1",
+  "tag": "v1.11.1",
+  "source_commit": "94080536fa4d557599f502c8a8b208c958810306",
+  "sha256": "ddb70c1fae7f48ebd8a1b449f544c74f846a48a010c2a0e2bda96a713d3a707e",
   "files": [
     {
       "path": "LICENSE",
@@ -167,6 +167,11 @@
       "size": 2483
     },
     {
+      "path": "src/Plugin/InvoicePresentation.php",
+      "sha256": "5c3bd83b92567a6c2f3739fe5a4821e87fcb7408d4764605ba4e1691de695ea7",
+      "size": 7619
+    },
+    {
       "path": "src/Plugin/InvoiceReconciler.php",
       "sha256": "418258de73a35d66de8accdeae2042aa8b42f6854563f17205403f0ec7476e9e",
       "size": 1274
@@ -318,7 +323,7 @@
     },
     {
       "path": "src/Version.php",
-      "sha256": "576b8df424acfcef573705613b348ddda0c08b363e529979e9ea65eec372b6d5",
+      "sha256": "2652227749ebce3e54f6b69761a9d05dfb7969b17c0fa6142da55096ea0a4c4d",
       "size": 113
     },
     {
