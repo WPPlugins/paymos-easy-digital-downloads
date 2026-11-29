@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "package": "paymos/php-sdk",
-  "version": "1.13.0",
-  "tag": "v1.13.0",
-  "source_commit": "25b715222455d1a179e191038eb9a34357750a75",
-  "sha256": "26719a7751e88feaf3fca697050290515a666bd357fda1e3e1fd880cae256df4",
+  "version": "1.13.1",
+  "tag": "v1.13.1",
+  "source_commit": "e309217babc46eff44058b1e34de3be9aaf536e7",
+  "sha256": "783f7d951ffc94f7488d589fcc6b0bf8990aedff4391648d759274e3d8773b19",
   "files": [
     {
       "path": "LICENSE",
@@ -23,8 +23,8 @@
     },
     {
       "path": "src/Connect/DeviceConnectClient.php",
-      "sha256": "30b88ece2997e97ae8cc4a2465d31ece1ceb812dc6ae7139f6273fb7620b8f11",
-      "size": 7508
+      "sha256": "c0f5aa25ac4f19976ab7a6eea36c1c424048f12807766ff8b9fd28ce41d97aa3",
+      "size": 8527
     },
     {
       "path": "src/Exception/ApiException.php",
@@ -98,8 +98,8 @@
     },
     {
       "path": "src/Http/CurlTransport.php",
-      "sha256": "e62ac3eaf8b50d8950ee1b2740a76ee11431d0c9d7ec5c074dfc015e9b09c8ac",
-      "size": 3393
+      "sha256": "6cc49f5d29657e04880ff0d69d7cf28ffc90b32955f621376435776065777e82",
+      "size": 3669
     },
     {
       "path": "src/Http/HttpResponse.php",
@@ -218,8 +218,8 @@
     },
     {
       "path": "src/Plugin/NativeProjectionResult.php",
-      "sha256": "0cabd29e2c67821771b577ea9537fa118409780ef46d2d74c9de27df027255d8",
-      "size": 1997
+      "sha256": "a97a0f2a1085339dc477830b7f18703e92aa21909942b87f3b78295422a7aa0b",
+      "size": 2716
     },
     {
       "path": "src/Plugin/NativeRefundProjectorInterface.php",
@@ -263,8 +263,8 @@
     },
     {
       "path": "src/Plugin/RefundRecipientIdentity.php",
-      "sha256": "c3bd915e73f29a1adb272e197f31de836665406c94e8927cedbba622502e9865",
-      "size": 3317
+      "sha256": "e85fb4741571d5f4cc1b402267ca673b96a1890ebcd40ed667b811610d73fab1",
+      "size": 3661
     },
     {
       "path": "src/Plugin/RefundStates.php",
@@ -278,8 +278,8 @@
     },
     {
       "path": "src/Plugin/VerifiedRefund.php",
-      "sha256": "8029193e8362713c82c670fee928ed2cfafdd59a5e7ec7cb25fdd379a9be912b",
-      "size": 3631
+      "sha256": "3dc3b63736e29079cec38f13383efbfc6c98a20ccc5f937019066182251e4c1e",
+      "size": 3682
     },
     {
       "path": "src/Plugin/WordPressEncryptedOption.php",
@@ -318,8 +318,8 @@
     },
     {
       "path": "src/Resources/Refunds.php",
-      "sha256": "5e8e7c4f74b504ba9324c96909b588a431f9207ec6b727250236f9396fd11381",
-      "size": 3963
+      "sha256": "9e56056991e08e21b497d594ba1680676c783a09153a957604969242b4304dc0",
+      "size": 4142
     },
     {
       "path": "src/Resources/System.php",
@@ -333,7 +333,7 @@
     },
     {
       "path": "src/Version.php",
-      "sha256": "b360c7197a98a3765612915d7cc3a9bdfe6efa8e0ae7845264b4f8f5b844dc59",
+      "sha256": "2b5db5bbe2a7361d1b363a03f49f30b8e728d0b27de8208e5d1bca317dc1df98",
       "size": 113
     },
     {
