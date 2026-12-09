@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "package": "paymos/php-sdk",
-  "version": "1.13.2",
-  "tag": "v1.13.2",
-  "source_commit": "c462c926c3472fa866f5a9d3abf8d9376170052d",
-  "sha256": "eb8bb1fe222a9e1b58bae990cc6921b8610e304ab7485befc95e6b86bfbbd142",
+  "version": "1.13.3",
+  "tag": "v1.13.3",
+  "source_commit": "9dbcea15f7f44ba8059bae6e642a2d7120c6b353",
+  "sha256": "fbf89be060eab3e153648e5ac1336ca0bd26f27a824ed1d7c8d60635b18558bd",
   "files": [
     {
       "path": "LICENSE",
@@ -138,8 +138,8 @@
     },
     {
       "path": "src/Http/WordPressTransport.php",
-      "sha256": "1e1c3f5ffdedc190ccdbe761c132ffbb49993a59c51192c0f2aae8b067325fc4",
-      "size": 2041
+      "sha256": "a9fc29096527bf18ae67b8d2332e36f81db78d3f2491c818b7e5096f60d66350",
+      "size": 2544
     },
     {
       "path": "src/IdempotencyKey.php",
@@ -303,8 +303,8 @@
     },
     {
       "path": "src/Resources/Invoices.php",
-      "sha256": "0141255ea632d241e39dba20df0acece3a59d8f8f021a05c0c3e5eb54f6781e4",
-      "size": 6772
+      "sha256": "5c0b9853b60d8a6f30f16975872072a0d23b4998e2bb434cef9ad291687872c3",
+      "size": 6927
     },
     {
       "path": "src/Resources/PaymentChannelDeposits.php",
@@ -313,8 +313,8 @@
     },
     {
       "path": "src/Resources/PaymentChannels.php",
-      "sha256": "c92dda43b0541a4e125208da25c218a88b01ac3baaa107e715b0329874ac95ea",
-      "size": 7544
+      "sha256": "438f97cc11a327ed751da7bb48929c7cdbb0bf7080268bb56afe73fac5532b76",
+      "size": 7699
     },
     {
       "path": "src/Resources/Refunds.php",
@@ -328,12 +328,12 @@
     },
     {
       "path": "src/Resources/Withdrawals.php",
-      "sha256": "d9f8fa071534a6f7221cfa11cdac833e5348f88ebfe16132cae91f1ef0fc829e",
-      "size": 3580
+      "sha256": "42ddf99c3123a0ce5fe34909019e4d2244f245269d634d5057a41931c618a9aa",
+      "size": 3735
     },
     {
       "path": "src/Version.php",
-      "sha256": "16d30b41102e32d9d459472afed7692b17d647d659ef1a1df6c26a2eb16f3c06",
+      "sha256": "d396ebc94c64caf0b7c8bd51b9676c6cb1bc84fb098bdb2fb96a2813e49dc5e5",
       "size": 113
     },
     {
