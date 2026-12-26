@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "package": "paymos/php-sdk",
-  "version": "1.13.3",
-  "tag": "v1.13.3",
-  "source_commit": "9dbcea15f7f44ba8059bae6e642a2d7120c6b353",
-  "sha256": "fbf89be060eab3e153648e5ac1336ca0bd26f27a824ed1d7c8d60635b18558bd",
+  "version": "1.13.4",
+  "tag": "v1.13.4",
+  "source_commit": "e8a8702d00528adc88d456cdc4c7f7d113be6119",
+  "sha256": "faf7bbacc86bd44c6904db929b7e306509b8e8fcbee10fb49034212b01b91305",
   "files": [
     {
       "path": "LICENSE",
@@ -238,8 +238,8 @@
     },
     {
       "path": "src/Plugin/RefundCopy.php",
-      "sha256": "6c257ee761752dfd3ae023942aeb910b15b29e97b76af3cfb6eb98360ebd1974",
-      "size": 23117
+      "sha256": "fad6db19bcdb4412beda0163be1fc0575fe0d94be45258e555537fceb03c8cbc",
+      "size": 23684
     },
     {
       "path": "src/Plugin/RefundDiscovery.php",
@@ -333,7 +333,7 @@
     },
     {
       "path": "src/Version.php",
-      "sha256": "d396ebc94c64caf0b7c8bd51b9676c6cb1bc84fb098bdb2fb96a2813e49dc5e5",
+      "sha256": "944cebef7944dddd5789ac9a84834943b8de3582173b229f862ee0219e5e0172",
       "size": 113
     },
     {
